@@ -1,0 +1,12 @@
+# Runtime dependencies are intentionally minimal during scaffolding.
+python-dotenv>=1.0.1
+PyYAML>=6.0.2
+psutil>=5.9.0
+openai>=1.0.0
+
+# Planned dependencies; enable when corresponding modules are implemented.
+# chromadb
+# ollama
+
+# Development
+pytest>=8.3.0

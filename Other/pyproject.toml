@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leo-ai"
+version = "0.1.0"
+description = "Windows-first AI assistant architecture foundation"
+requires-python = ">=3.11"
+dependencies = [
+    "python-dotenv>=1.0.1",
+    "PyYAML>=6.0.2",
+    "psutil>=5.9.0",
+    "openai>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*", "perception*", "execution*", "memory*", "intelligence*", "interface*", "configs*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+norecursedirs = [
+    "tests/_tmp",
+    ".pytest_tmp",
+    "pytest_tmp",
+    "pytest-cache-files-*",
+    "tmpdb",
+    ".tmp",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

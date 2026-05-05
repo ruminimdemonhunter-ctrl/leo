@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+pytest_tmp/
+pytest-cache-files-*/
+.tmp/
+tmpdb/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment
+.env
+
+# Logs and local data
+logs/*
+!logs/README.md
+data/*
+!data/README.md
+!data/sqlite/
+!data/chroma/
+data/sqlite/*
+data/chroma/*
+!data/sqlite/README.md
+!data/chroma/README.md
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Test/runtime temp artifacts
+tests/_tmp/
+tests/_sandbox_tmp/
+tests/.sandbox_tmp/

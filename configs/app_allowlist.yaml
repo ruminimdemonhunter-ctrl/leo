@@ -1,0 +1,27 @@
+apps:
+  chrome:
+    aliases:
+      - browser
+      - google chrome
+      - web
+    windows:
+      command: "chrome"
+  notepad:
+    aliases:
+      - notes
+      - text editor
+    windows:
+      command: "notepad"
+  calculator:
+    aliases:
+      - calc
+    windows:
+      command: "calc"
+  vscode:
+    aliases:
+      - editor
+      - visual studio code
+      - code
+      - vs code
+    windows:
+      command: "code"

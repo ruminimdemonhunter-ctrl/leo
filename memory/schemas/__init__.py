@@ -1,0 +1,1 @@
+"""Future memory schema definitions."""

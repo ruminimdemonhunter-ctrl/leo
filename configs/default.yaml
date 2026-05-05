@@ -1,0 +1,149 @@
+environment: development
+
+logging:
+  level: INFO
+  file: logs/leo.log
+
+memory:
+  sqlite_path: data/sqlite/leo.db
+  chroma_path: data/chroma
+  retention_policies:
+    task_days: 180
+    execution_days: 180
+    context_days: 30
+    episodic_days: 365
+  working_memory_limits:
+    max_active_tasks: 100
+    max_recent_context: 20
+    max_temporary_entries: 200
+  episodic_history_limits:
+    default_recent_limit: 100
+    max_query_limit: 500
+  semantic_memory_flags:
+    enabled: false
+    allow_embedding_references: true
+  repository_settings:
+    sqlite_busy_timeout_ms: 2000
+    sqlite_journal_mode: WAL
+
+ollama:
+  base_url: http://localhost:11434
+
+perception:
+  polling:
+    resource_interval_seconds: 1.0
+    process_interval_seconds: 2.0
+    window_interval_seconds: 1.0
+  enabled:
+    resource_monitor: true
+    process_monitor: true
+    window_monitor: true
+  resource_thresholds:
+    cpu_percent_warn: 80.0
+    memory_percent_warn: 80.0
+    disk_usage_warn: 85.0
+  screen_capture:
+    enabled: true
+    reference_directory: data/frames
+    max_frames_per_minute: 12
+  ocr:
+    enabled: true
+    provider: placeholder
+    normalize_text: true
+  voice:
+    enabled: true
+    max_session_minutes: 10
+    max_frame_duration_ms: 10000
+    reference_directory: data/audio_frames
+  transcription:
+    provider: placeholder
+    language: en
+    confidence_threshold: 0.5
+  fusion:
+    enabled: true
+    max_snapshots_in_memory: 200
+
+intent:
+  confidence_thresholds:
+    high: 0.8
+    medium: 0.6
+    low: 0.4
+  enabled_families:
+    - application.launch
+    - system.status
+    - system.performance
+    - file.search
+    - conversational.general
+  normalization:
+    lowercase: true
+    collapse_whitespace: true
+    normalize_punctuation: true
+
+execution:
+  safety_thresholds:
+    max_allowed_risk: warning
+  blocked_action_categories:
+    - filesystem.delete
+    - shell.execute
+  confirmation_required:
+    - application.launch
+  adapters:
+    application_adapter: true
+    process_adapter: true
+    filesystem_adapter: true
+
+reasoning:
+  planning_enabled: true
+  retry_limits:
+    max_step_retries: 1
+  dependency_validation:
+    detect_cycles: true
+    require_declared_dependencies: true
+  recovery_thresholds:
+    max_failed_steps: 5
+  trace_retention:
+    max_traces_in_working_memory: 200
+
+transport:
+  default_queue:
+    capacity: 100
+    overflow_strategy: reject_new
+    backpressure_strategy: wait
+    enqueue_timeout_seconds: 1.0
+    dequeue_timeout_seconds: 1.0
+  retry:
+    retry_limit: 3
+    dead_letter_threshold: 3
+  metrics:
+    enabled: true
+
+observability:
+  enabled: true
+  metrics:
+    retention_limit: 10000
+    counters: true
+    timings: true
+    queue_metrics: true
+    subsystem_metrics: true
+  tracing:
+    enabled: true
+    event_traces: true
+    execution_traces: true
+    reasoning_traces: true
+  health:
+    heartbeat_interval_seconds: 10.0
+    degraded_after_missed_heartbeats: 3
+
+durability:
+  durable_plan_store:
+    sqlite_path: data/sqlite/leo_plans.db
+    checkpoint_on_step_transition: true
+    load_incomplete_on_startup: true
+  recovery:
+    enabled: true
+    resumable_safe_actions:
+      - process.inspect
+      - filesystem.read
+      - filesystem.list
+      - system.performance.analysis
+    block_unverified_interrupted_steps: true
